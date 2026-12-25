@@ -4,7 +4,7 @@ Personal Claude Code plugin marketplace (`local`) with one plugin, `toolchain`.
 
 | Skill | What it does |
 |---|---|
-| `/open` | Open a file, folder or uncommitted diff |
+| `/open` | Open a file or folder |
 | `/ticket` | Take a ticket from requirements to open pull requests |
 | `/find-cause` | Find why something failed by checking logs against the code |
 | `write-prod-release-message` | Draft a "Prod Update" announcement |

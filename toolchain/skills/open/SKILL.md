@@ -1,7 +1,7 @@
 ---
 name: open
-argument-hint: "[diff|code|reveal] <path or description>"
-description: Open a file or folder for the user on their Mac — text/code in VS Code (`code`), everything else (PDF, images, office docs, HTML, apps) with macOS `open`. Accepts a path OR free text like "tasks", "the proposal", "design doc", "last screenshot" and resolves it to the right file from conversation context or a search. Use for `/open <anything>` and whenever the user asks to open, show, or pull up a file in their editor/viewer ("open the tasks file", "show me the spec in vscode", "pop open that pdf"). Also shows a file's uncommitted git diff in the Claude Code sidebar ("open diff tasks", "show the diff of that file").
+argument-hint: "[code|reveal] <path or description>"
+description: Open a file or folder for the user on their Mac — text/code in VS Code (`code`), everything else (PDF, images, office docs, HTML, apps) with macOS `open`. Accepts a path OR free text like "tasks", "the proposal", "design doc", "last screenshot" and resolves it to the right file from conversation context or a search. Use for `/open <anything>` and whenever the user asks to open, show, or pull up a file in their editor/viewer ("open the tasks file", "show me the spec in vscode", "pop open that pdf").
 ---
 
 # Open
@@ -14,8 +14,7 @@ An optional first word picks the mode; the rest is the target. If the whole inpu
 
 | Input | Does |
 |---|---|
-| `/open <target>` | Open in the app from section 2, and show its diff in the sidebar if it has one |
-| `/open diff <target>` | Sidebar diff only |
+| `/open <target>` | Open in the app from section 2 |
 | `/open code <target>` | VS Code only |
 | `/open reveal <target>` | Reveal in Finder only (`open -R`) |
 
@@ -45,14 +44,6 @@ User wording overrides the table: "in vscode/code/editor" → `code`; "in browse
 
 To jump to a line (e.g. the user said `foo.ts:42`), use `code -g <path>:<line>`.
 
-## 3. Sidebar diff
+## 3. Run and report
 
-For `diff` mode, and for plain `/open` on a text/code file, call `mcp__toolchain__open_diff` with the file's absolute path. Skip it for directories and for anything opened with `open`.
-
-The tool decides whether there is something to show: with no changes, or for a git-ignored file, it opens nothing and says so. In plain mode ignore that answer, and ignore a git error (the file may be outside a repo). In `diff` mode report it. Do not print the diff in chat.
-
-If the tool is unavailable, in `diff` mode tell the user to type `/diff` and click the file; you cannot run that yourself.
-
-## 4. Run and report
-
-Quote the path. Reply with one line: `Opened <relative path> in VS Code` (or `with open`), adding `, diff in sidebar` when the pane opened. If the tool said the terminal is too narrow, say that instead. Nothing else unless you had to choose between candidates — then name the runner-up so they can redirect you.
+Quote the path. Reply with one line: `Opened <relative path> in VS Code` (or `with open`). Nothing else unless you had to choose between candidates — then name the runner-up so they can redirect you.

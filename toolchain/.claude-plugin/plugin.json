@@ -1,5 +1,5 @@
 {
   "name": "toolchain",
-  "version": "0.9.0",
-  "description": "Personal engineering toolchain skills (open files, root-cause investigation from logs and code, release messages, ticket-to-PR workflow)."
+  "version": "0.16.0",
+  "description": "Personal engineering toolchain skills (open files, root-cause investigation from logs and code, code review, release messages, ticket-to-PR workflow)."
 }

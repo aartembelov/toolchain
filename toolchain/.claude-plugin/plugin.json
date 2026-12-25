@@ -1,0 +1,6 @@
+{
+  "name": "toolchain",
+  "version": "0.7.0",
+  "description": "Personal engineering toolchain skills (open files and diffs, root-cause investigation from logs and code, release messages, ticket-to-PR workflow).",
+  "types": "./types/index.d.ts"
+}

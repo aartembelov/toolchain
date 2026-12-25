@@ -1,0 +1,7 @@
+{
+  "name": "local",
+  "owner": { "name": "aartembelov" },
+  "plugins": [
+    { "name": "toolchain", "source": "./toolchain", "description": "Personal engineering toolchain skills" }
+  ]
+}
